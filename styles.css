@@ -10,7 +10,8 @@
   --blue: #2743e3;         /* Music video */
   --leaf: #c9ee6a;         /* Green Generation Club */
 
-  --side: clamp(20px, 5vw, 88px);   /* empty space at the left and right of the page */
+  --wide: 75rem;                    /* the content never gets wider than this */
+  --side: max(clamp(20px, 5vw, 88px), (100% - var(--wide)) / 2);   /* empty space at the left and right of the page */
   --gap: clamp(24px, 3vw, 48px);
   --bar-height: 60px;
   --climb: clamp(110px, 13vw, 200px);      /* how far pictures climb over a coloured band */
@@ -36,6 +37,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  /* All text grows a little with the screen, so words, titles and pictures keep the same balance:
+     16px on phones and tablets, about 17.5px on a laptop, about 20px on a big monitor */
+  font-size: clamp(100%, 76.5% + 0.42vw, 137.5%);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--bar-height) + 24px);
 }
@@ -52,6 +58,8 @@ body {
 ::selection { background: var(--sun); color: var(--ink); }
 
 h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
+h2, h3, h4, .band-role { text-wrap: balance; }   /* no single word left alone on a line */
+p, li, dd { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; }
 img { display: block; max-width: 100%; }
 
@@ -90,7 +98,7 @@ li + li { margin-top: 0.35em; }
 
 .big-title {
   margin-bottom: clamp(20px, 2.6vw, 40px);
-  font-size: clamp(2.7rem, 8vw, 8.25rem);
+  font-size: calc(2.3rem + 3vw);
   font-weight: 600;
   font-stretch: 125%;
   line-height: 1;
@@ -224,7 +232,7 @@ li + li { margin-top: 0.35em; }
   position: absolute;
   left: var(--side);
   bottom: clamp(18px, 3.2vw, 48px);
-  font-size: clamp(2rem, 4.9vw, 5.25rem);
+  font-size: calc(0.7rem + 3.6vw);
   font-weight: 500;
   font-stretch: 125%;
   line-height: 1.15;
@@ -336,13 +344,12 @@ li + li { margin-top: 0.35em; }
 .credit-label {
   color: var(--ink-soft);
   font-stretch: 85%;
-  text-align: right;
 }
 
 .hero-text { padding: clamp(28px, 3.2vw, 48px) var(--side) 0; }
 .pitch {
-  max-width: 34ch;
-  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  max-width: 25em;
+  font-size: clamp(1.4rem, 2.1vw, 1.75rem);
   line-height: 1.3;
   text-wrap: balance;
 }
@@ -381,17 +388,15 @@ a.button:hover {
   align-content: start;
   gap: 44px;
 }
-.about-side .shot { width: min(100%, 260px); justify-self: end; }
+.about-side .shot { width: min(100%, 17rem); }
 .section { margin: clamp(72px, 9vw, 136px) var(--side) 0; }
 .camera {
-  width: min(100%, 210px);
-  justify-self: end;
-  margin-right: 12px;
+  width: min(100%, 11rem);
   rotate: -7deg;
   transition: rotate 0.3s;
 }
 .camera:hover { rotate: 5deg; }
-.prose { max-width: 64ch; }
+.prose { max-width: 70ch; }
 .prose p + p { margin-top: 1.1em; }
 .lead {
   font-size: clamp(1.25rem, 1.7vw, 1.6rem);
@@ -416,7 +421,7 @@ a.button:hover {
 .band > * { grid-column: 2; }
 .band h3 {
   max-width: 11em;
-  font-size: clamp(2.1rem, 5vw, 5.25rem);
+  font-size: calc(1.3rem + 2.4vw);
   font-weight: 600;
   font-stretch: 125%;
   line-height: 1.04;
@@ -429,6 +434,7 @@ a.button:hover {
 }
 .band-role .todo { margin-bottom: 6px; }
 .band .sticker {
+  grid-column: auto;       /* lines up with the right edge of the page content */
   position: absolute;
   right: var(--side);
   bottom: -40px;
@@ -454,7 +460,7 @@ a.button:hover {
   margin-top: calc(-1 * var(--climb));
 }
 .entry-text { padding-top: clamp(32px, 3.6vw, 56px); }
-.entry-text > p { max-width: 64ch; }
+.entry-text > p { max-width: 70ch; }
 
 .entry-intro {
   margin-bottom: 14px;
@@ -491,7 +497,7 @@ h4 {
 
 .link-card {
   display: block;
-  max-width: 420px;
+  max-width: 26rem;
   padding: 14px 18px;
   border: 2px solid var(--ink);
   background: #fff;
@@ -500,28 +506,23 @@ h4 {
 }
 .link-card strong,
 .link-card span { display: block; }
+.link-card span { overflow-wrap: anywhere; }
 a.link-card { margin-top: 24px; }
 a.link-card:hover {
   background: var(--tone);
   color: var(--on-tone);
 }
 
-/* Be Able VN: the badge, the text and "What I took from it" sit close together.
-   Tablets and small laptops: the yellow box goes under the badge.
-   Large screens: it gets its own column on the right. */
+/* Be Able VN: the yellow box sits under the badge, beside the text */
 .entry-compact { grid-template-rows: auto 1fr; row-gap: 40px; }
 .entry-compact .entry-text { grid-column: 2; grid-row: 1 / 3; }
 .entry-compact .takeaway { align-self: start; }
-@media (min-width: 1200px) {
-  .entry-compact { grid-template-columns: calc((100% - var(--gap)) / 3.3) minmax(0, 1fr) 290px; }
-  .entry-compact .takeaway { grid-column: 3; grid-row: 1 / 3; margin-top: 92px; }  /* clear of the sticker */
-}
 
 /* ONE (IN A) HUNDRED: potter's wheel on the left, burning kiln on the right */
 .band-poster > * { grid-row: 1; }
 .band-poster .wheel {
   grid-column: 1;
-  width: min(100%, 290px);
+  width: min(100%, 18rem);
   justify-self: center;
   margin-bottom: calc(var(--climb) - var(--band-foot) + 30px);  /* room for the picture below */
   overflow: visible;
@@ -538,7 +539,7 @@ a.link-card:hover {
 }
 .making {                    /* clay, bowl, fire, vase: standing on the bottom edge */
   width: 100%;
-  max-width: 460px;
+  max-width: 28rem;
   margin-top: auto;
   margin-bottom: calc(-1 * var(--band-foot));
   padding-top: 24px;
@@ -611,7 +612,6 @@ a.link-card:hover {
 /* The wide campaign picture */
 .banner { margin: clamp(40px, 4.4vw, 68px) var(--side) 0; }
 .banner img { width: 100%; height: auto; }
-.banner-hint { display: none; }
 
 /* On tablets and laptops the kiln video follows along while the text beside it scrolls */
 @media (min-width: 641px) {
@@ -623,7 +623,7 @@ a.link-card:hover {
 }
 
 /* The Facebook reel and the YouTube video */
-.player { max-width: 820px; color: var(--ink); }
+.player { color: var(--ink); }
 .player a { display: block; height: 100%; }
 .player .play {
   position: absolute;
@@ -693,8 +693,8 @@ a.link-card:hover {
   padding-block: 22px;
   border-top: 2px solid var(--ink);
 }
-.roles dd { max-width: 64ch; }
-.roles dd.wide { max-width: 980px; }
+.roles dd { max-width: 70ch; }
+.roles dd.wide { max-width: none; }
 .roles strong { font-size: 1.125rem; font-weight: 700; }
 .two-columns {
   columns: 2;
@@ -705,7 +705,7 @@ a.link-card:hover {
 
 /* ========== PHOTOGRAPHY CREDITS: a strip of film ========== */
 .photo-intro {
-  max-width: 48ch;
+  max-width: 100%;
   margin-inline: var(--side);
   font-size: clamp(1.25rem, 1.7vw, 1.6rem);
   line-height: 1.4;
@@ -743,7 +743,7 @@ a.link-card:hover {
 }
 .film-frame .shot { width: 100%; min-height: 0; margin-bottom: 6px; }
 .film-frame .shot::before { display: none; }   /* no tape here, so the whole picture shows */
-.film-frame h3 { font-size: 1.5rem; line-height: 1.2; }
+.film-frame h3 { font-size: 1.3rem; line-height: 1.2; }
 a.film-frame { text-decoration: none; }
 .film-frame .film-link { margin-top: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
@@ -761,23 +761,21 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
 .skills .credit:nth-child(3n + 2) .credit-label { color: var(--pink); }
 .skills .credit:nth-child(3n) .credit-label { color: var(--leaf); }
 .skills dd {
-  max-width: 44ch;
-  font-size: clamp(1.2rem, 1.9vw, 1.75rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
   font-weight: 500;
   line-height: 1.35;
 }
 
 /* ========== EDUCATION ========== */
 .backpack {
-  width: min(100%, 210px);
-  justify-self: end;
+  width: min(100%, 12rem);
   rotate: -6deg;
   transition: rotate 0.3s;
 }
 .backpack:hover { rotate: 6deg; }
 .school { align-self: center; }
 .school h3 {
-  font-size: clamp(1.7rem, 3.4vw, 3.4rem);
+  font-size: calc(1.1rem + 1.5vw);
   font-weight: 600;
   font-stretch: 125%;
   line-height: 1.1;
@@ -799,8 +797,8 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   width: clamp(110px, 15vw, 230px);
 }
 .contact-line {
-  max-width: 40ch;
-  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  max-width: 32em;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 500;
   line-height: 1.35;
   text-wrap: balance;
@@ -808,7 +806,7 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
 .email {
   display: inline-block;
   margin: clamp(28px, 3.6vw, 56px) 0 clamp(20px, 2.4vw, 36px);
-  font-size: clamp(1.05rem, 5.8vw, 6rem);
+  font-size: min(5.8vw, 4.4rem);
   font-weight: 600;
   font-stretch: 125%;
   line-height: 1.2;
@@ -859,6 +857,10 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   .menu a { padding: 11px 0; font-size: 1.125rem; }
 
   .notes { grid-template-columns: minmax(0, 1fr); }
+  .entry-compact .takeaway { padding: 16px; }
+  .poster { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); column-gap: 12px; }
+  .slogan { font-size: 1.125rem; }
+  .poster .band-role { font-size: 1rem; }
 
   /* Sul Bingsu: the video goes above the text */
   .entry-flip { grid-template-columns: minmax(0, 1fr); }
@@ -867,16 +869,24 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   .entry-flip .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 800px) {
+  .two-columns { columns: 1; }
+}
+
 /* ========== PHONES ========== */
 @media (max-width: 640px) {
   .frame {
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     max-height: none;
   }
   .portrait {
-    top: 60px;
-    height: 50%;
+    top: 56px;
+    height: 54%;
   }
+  .title { font-size: 10.2vw; line-height: 1.1; }   /* the name fills the width of the phone */
+  .button { flex: 1; justify-content: center; }
+  .button-main { flex-basis: 100%; }
+  .contact .button { min-width: 50%; }
   .grades p { padding-right: 16px; }
   .big-title { font-size: min(2.7rem, 12vw); }   /* "Photography" fits on the smallest phones */
 
@@ -885,9 +895,8 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   .entry-body { grid-template-columns: minmax(0, 1fr); }
   .entry-compact { grid-template-rows: none; row-gap: 0; }
   .entry-compact .entry-text { grid-column: 1; grid-row: auto; }
-  .entry-compact .takeaway { margin-top: 32px; }
+  .entry-compact .takeaway { margin-top: 32px; padding: 20px 24px 22px; }
   .band > * { grid-column: 1; }
-  .credit-label { text-align: left; }
   .hero-text .credit-label { padding: 0 0 10px; }
   .facts .credit-label { padding: 0; }
   .facts .credit + .credit { margin-top: 16px; }
@@ -896,6 +905,7 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
 
   /* Bands leave room at the bottom for the pictures that climb over them */
   .band { padding-bottom: 92px; }
+  .band h3 { font-size: min(1.3rem + 2.4vw, 8.2vw); }   /* stays clear of the sticker on the smallest phones */
   .band .sticker { right: 14px; bottom: auto; top: 10px; width: 74px; }
   .entry-shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -908,6 +918,8 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   /* Orange area: text on top, wheel and kiln side by side under it */
   .band-poster { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 16px; }
   .poster { display: contents; }
+  .slogan { font-size: 1.25rem; }
+  .poster .band-role { font-size: 1.0625rem; }
   .poster-text { grid-column: 1 / -1; }
   .making { display: none; }   /* no room on phones: the wheel and kiln tell the story */
   .band-poster .wheel,
@@ -916,8 +928,7 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   .entry-shots > .shot:only-child { grid-column: 1 / -1; }
   .entry-compact .tall { aspect-ratio: 1; }
   .entry-compact .tall img { object-position: 50% 100%; }   /* shows the badge down to its last line */
-  .four-shots .shot { aspect-ratio: 1; }
-  .four-shots .album { aspect-ratio: 1.135; }
+  .four-shots .shot { aspect-ratio: 1.135; }   /* four boxes of the same size */
   .shot::before { top: -10px; left: calc(50% - 38px); width: 76px; height: 21px; }
   .is-empty .shot-todo { padding: 20px 8px; font-stretch: 85%; }
   .shot .todo { padding-inline: 0.3em; font-stretch: 70%; }
@@ -927,16 +938,12 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   .entry-flip .notes { grid-template-columns: minmax(0, 1fr); }
   .loop-button { left: 10px; bottom: 10px; }
 
-  /* The campaign picture is swiped sideways */
-  .banner { margin-inline: 0; padding-left: var(--side); overflow-x: auto; }
-  .banner img { width: auto; max-width: none; height: 112vw; }
-  .banner-hint { display: block; margin: 10px var(--side) 0; color: var(--ink-soft); }
+  .banner { margin-inline: 0; }   /* the whole campaign picture, from edge to edge */
 
   .club-shots { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .club-shots .shot:first-child { grid-row: auto; }
   .club-shots .shot:not(:first-child) { aspect-ratio: 3 / 2; }
   .roles dt { margin-bottom: 8px; }
-  .two-columns { columns: 1; }
 
   /* The film strip turns on its side */
   .film-strip { grid-template-columns: minmax(0, 1fr); padding: 20px 46px; }
@@ -952,7 +959,7 @@ a.film-frame:hover .film-link { background: var(--ink); color: #fff; }
   .film-frame .film-link { margin-top: 0; }
 
   .skills .credit-label { padding-bottom: 2px; }
-  .backpack { width: 130px; justify-self: start; margin-bottom: 20px; }
+  .backpack { width: 130px; margin-bottom: 20px; }
   .footer .to-top { flex-basis: 100%; margin-left: 0; }
 }
 
